@@ -19,10 +19,10 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
   return (
     <div
       onClick={() => onOpen(project)}
-      className="group cursor-pointer border border-industrial-silver/30 bg-white overflow-hidden relative flex flex-col justify-between h-[380px] hover:border-jet-black transition-all duration-500 shadow-sm"
+      className="group cursor-pointer border border-industrial-silver/30 bg-white overflow-hidden relative flex flex-col justify-between min-h-[380px] h-full hover:border-jet-black transition-all duration-500 shadow-sm"
     >
       {/* Visual background image container */}
-      <div className="relative w-full h-[60%] overflow-hidden bg-deep-charcoal border-b border-industrial-silver/20">
+      <div className="relative w-full h-[220px] shrink-0 overflow-hidden bg-deep-charcoal border-b border-industrial-silver/20">
         {project.id === "custom-gripper" ? (
           <div className="w-full h-full grayscale contrast-110 saturate-0 transition-all duration-700 ease-out group-hover:grayscale-0 group-hover:saturate-100 group-hover:scale-105">
             <GripperCoverPreview />
@@ -72,6 +72,13 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
           <h3 className="font-display font-extrabold text-2xl text-jet-black leading-tight tracking-wide group-hover:text-safety-orange transition-colors duration-300">
             {project.title.toUpperCase()}
           </h3>
+
+          {/* Optional Subtitle */}
+          {project.subtitle && (
+            <p className="font-mono text-[10px] text-dark-slate/70 mt-1.5 leading-snug">
+              {project.subtitle}
+            </p>
+          )}
 
           {/* Brief Summary */}
           <p className="text-xs text-dark-slate font-sans mt-2 line-clamp-2 leading-relaxed font-light">

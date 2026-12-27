@@ -7,6 +7,55 @@ import { Project, SkillCategory, ExperienceItem, ReferenceItem } from "./types";
 
 export const PROJECTS: Project[] = [
   {
+    id: "hinge-assembly-thesis",
+    title: "Bachelor's Thesis: Automated Hinge Assembly Cell",
+    subtitle: "Commissioned by FP-Kotaja Oy, Huittinen, Finland | SAMK Robotics Lab | 2026",
+    category: "ROBOTICS",
+    client: "FP-Kotaja Oy",
+    period: "2026",
+    summary: "Validated a 7,000 mm by 5,000 mm Visual Components digital twin with two Yaskawa GP7 robots on Axis E1 tracks, reaching 79.5 s per frame (45 frames/hour) with zero collisions across 100 cycles. Built and tested a SAMK lab prototype combining a six-axis Turin robot, SolidWorks 3D-printed electromagnetic gripper (0.15 s release), pneumatic feeder, IDS uEye camera, and MVTec HALCON over TCP/IP (0.65 mm max deviation across five trials).",
+    problem: "Industrial hinge assembly required verifying dual-robot reach, collision-free cycle time, and repeatable machine-vision alignment in simulation before validating a working physical cell prototype.",
+    solution: "Validated a 7,000 mm by 5,000 mm Visual Components digital twin with two Yaskawa GP7 robots on Axis E1 tracks, reaching 79.5 s per frame (45 frames/hour) with zero collisions across 100 cycles. Built and tested a SAMK lab prototype combining a six-axis Turin robot, SolidWorks 3D-printed electromagnetic gripper (0.15 s release), pneumatic feeder, IDS uEye camera, and MVTec HALCON over TCP/IP (0.65 mm max deviation across five trials).",
+    technologies: ["Visual Components", "Yaskawa GP7", "Axis E1 Tracks", "Turin 6-Axis Robot", "SolidWorks CAD", "3D-Printed Electromagnetic Gripper", "Pneumatic Feeder", "IDS uEye Camera", "MVTec HALCON", "TCP/IP"],
+    imageUrl: "/images/simulation.png",
+    images: [
+      "/images/simulation.png",
+      "/images/setup.jpeg",
+      "/images/robot-program.jpeg",
+      "/images/vision-program.png"
+    ],
+    videoUrl: "/videos/thesis-video.mp4",
+    specifications: [
+      { label: "Cell Footprint", value: "7,000 mm × 5,000 mm" },
+      { label: "Digital Twin", value: "2× Yaskawa GP7 (Axis E1)" },
+      { label: "Cycle Time", value: "79.5 s / frame (45/hr)" },
+      { label: "Lab Prototype", value: "6-Axis Turin Robot" },
+      { label: "Gripper Release", value: "0.15 s (Electromagnetic)" },
+      { label: "Max Deviation", value: "0.65 mm (5 Trials)" }
+    ]
+  },
+  {
+    id: "pneumatic-gantry",
+    title: "2-Axis Pneumatic Pick-and-Place Gantry",
+    subtitle: "Academic Lab Project | SAMK",
+    category: "AUTOMATION",
+    period: "Academic Lab",
+    summary: "Designed, wired, and commissioned a Siemens LOGO! 8.4 PLC pneumatic gantry with a 5-relay 24VDC DIN-rail isolation bank, 5/2-way solenoid valves, SMC 6-bar air supply, five sensors (I1 to I5), and a Venturi vacuum gripper. Programmed autonomous FBD sequencing in LOGO! Soft Comfort V8.4.1 using five RS relays and two AND interlocks for Move Right, Down, Grip, Up, Left, and Reset with zero-jitter operation.",
+    problem: "Executing reliable autonomous pick-and-place cycles on a 2-axis pneumatic gantry required electrically isolated relay outputs, coordinated sensor feedback, and interlocked PLC sequencing without actuator jitter.",
+    solution: "Designed, wired, and commissioned a Siemens LOGO! 8.4 PLC pneumatic gantry with a 5-relay 24VDC DIN-rail isolation bank, 5/2-way solenoid valves, SMC 6-bar air supply, five sensors (I1 to I5), and a Venturi vacuum gripper. Programmed autonomous FBD sequencing in LOGO! Soft Comfort V8.4.1 using five RS relays and two AND interlocks for Move Right, Down, Grip, Up, Left, and Reset with zero-jitter operation.",
+    technologies: ["Siemens LOGO! 8.4", "LOGO! Soft Comfort V8.4.1", "FBD Programming", "24VDC DIN-Rail Relays", "5/2-Way Solenoid Valves", "SMC 6-Bar Pneumatics", "Venturi Vacuum Gripper"],
+    imageUrl: "/images/plc-program.png",
+    videoUrl: "/videos/pick-and-place-video.mp4",
+    specifications: [
+      { label: "PLC Controller", value: "Siemens LOGO! 8.4" },
+      { label: "Software", value: "LOGO! Soft Comfort V8.4.1" },
+      { label: "Isolation Bank", value: "5-Relay 24VDC DIN-Rail" },
+      { label: "Valves & Air", value: "5/2-Way, SMC 6-Bar" },
+      { label: "Sensors & Logic", value: "I1–I5, 5× RS, 2× AND" },
+      { label: "End Effector", value: "Venturi Vacuum Gripper" }
+    ]
+  },
+  {
     id: "automated-packing",
     title: "Automated Packing System",
     category: "AUTOMATION",

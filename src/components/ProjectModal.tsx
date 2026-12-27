@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Project } from "../types";
 import { X, CheckCircle2 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
@@ -14,12 +14,15 @@ interface ProjectModalProps {
 }
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const [expandedImage, setExpandedImage] = useState<string | null>(null);
+
   // Lock body scroll when modal is active
   useEffect(() => {
     if (project) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "unset";
+      setExpandedImage(null);
     }
     return () => {
       document.body.style.overflow = "unset";
@@ -63,37 +66,63 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             <X className="w-5 h-5" />
           </button>
 
-          {/* Left Column: Media Only (Static Image and HTML5 Video Loop) */}
+          {/* Left Column: Media Only (2x2 Image Grid or Static Image + HTML5 Video) */}
           <div className="w-full md:w-5/12 bg-deep-charcoal border-b md:border-b-0 md:border-r border-industrial-silver/20 flex flex-col relative overflow-hidden justify-center">
             <div className="absolute inset-0 grid-blueprint-dark opacity-10 pointer-events-none" />
             
-            {/* 1. Static Image Item */}
-            <div className="relative w-full aspect-video overflow-hidden border-b border-white/10 group">
-              <img
-                src={project.imageUrl}
-                alt={`${project.title} Static View`}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute top-3 left-3 bg-jet-black/85 border border-white/10 px-2.5 py-1 text-[9px] font-mono tracking-widest text-white uppercase rounded-sm">
-                STATIC VIEW
+            {/* 1. 2x2 Image Grid (if multiple images) or single Static Image */}
+            {project.images && project.images.length > 1 ? (
+              <div className="grid grid-cols-2 gap-px bg-white/15 border-b border-white/10">
+                {project.images.map((src, idx) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setExpandedImage(src)}
+                    className="relative aspect-video overflow-hidden bg-black group cursor-zoom-in text-left"
+                    aria-label={`View ${project.title} image ${idx + 1} full size`}
+                  >
+                    <img
+                      src={src}
+                      alt={`${project.title} View ${idx + 1}`}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="absolute top-1.5 left-1.5 bg-jet-black/85 border border-white/10 px-1.5 py-0.5 text-[8px] font-mono tracking-widest text-white uppercase rounded-sm">
+                      IMG_{String(idx + 1).padStart(2, "0")}
+                    </div>
+                  </button>
+                ))}
               </div>
-            </div>
+            ) : (
+              <div className="relative w-full aspect-video overflow-hidden border-b border-white/10 group">
+                <img
+                  src={project.imageUrl}
+                  alt={`${project.title} Static View`}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute top-3 left-3 bg-jet-black/85 border border-white/10 px-2.5 py-1 text-[9px] font-mono tracking-widest text-white uppercase rounded-sm">
+                  STATIC VIEW
+                </div>
+              </div>
+            )}
 
             {/* 2. Video Element Item with controls */}
-            <div className="relative w-full aspect-video overflow-hidden bg-black flex items-center justify-center">
-              <video
-                src={project.videoUrl}
-                controls
-                muted
-                loop
-                playsInline
-                className="w-full h-full object-contain"
-              />
-              <div className="absolute top-3 left-3 bg-jet-black/85 border border-white/10 px-2.5 py-1 text-[9px] font-mono tracking-widest text-white uppercase pointer-events-none rounded-sm">
-                LAB FEED VIDEO
+            {project.videoUrl && (
+              <div className="relative w-full aspect-video overflow-hidden bg-black flex items-center justify-center">
+                <video
+                  src={project.videoUrl}
+                  controls
+                  muted
+                  loop
+                  playsInline
+                  className="w-full h-full object-contain"
+                />
+                <div className="absolute top-3 left-3 bg-jet-black/85 border border-white/10 px-2.5 py-1 text-[9px] font-mono tracking-widest text-white uppercase pointer-events-none rounded-sm">
+                  LAB FEED VIDEO
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Right Column: Detailed System Reports */}
@@ -109,9 +138,16 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
 
               {/* Title */}
-              <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-jet-black mb-6 tracking-tight">
+              <h3 className={`font-display font-extrabold text-3xl sm:text-4xl text-jet-black tracking-tight ${project.subtitle ? "mb-2" : "mb-6"}`}>
                 {project.title.toUpperCase()}
               </h3>
+
+              {/* Optional Subtitle */}
+              {project.subtitle && (
+                <p className="font-mono text-[11px] text-dark-slate/75 mb-6 tracking-wide">
+                  {project.subtitle}
+                </p>
+              )}
 
               {/* Problem Statement Block */}
               <div className="mb-6">
@@ -182,6 +218,30 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
           </div>
         </motion.div>
+
+        {/* Full-size image lightbox for 2x2 grid items */}
+        {expandedImage && (
+          <div
+            onClick={() => setExpandedImage(null)}
+            className="fixed inset-0 z-[60] bg-jet-black/95 flex items-center justify-center p-4 sm:p-8 cursor-zoom-out"
+          >
+            <button
+              type="button"
+              onClick={() => setExpandedImage(null)}
+              className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-safety-orange text-white transition-colors"
+              aria-label="Close image preview"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <img
+              src={expandedImage}
+              alt={`${project.title} Enlarged View`}
+              className="max-w-full max-h-[90vh] object-contain border border-white/15 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+              referrerPolicy="no-referrer"
+            />
+          </div>
+        )}
       </div>
     </AnimatePresence>
   );

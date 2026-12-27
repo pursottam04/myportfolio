@@ -6,6 +6,7 @@
 export interface Project {
   id: string;
   title: string;
+  subtitle?: string;
   category: "AUTOMATION" | "CAD DESIGN" | "ROBOTICS" | "EMBEDDED SYSTEMS";
   client?: string;
   period: string;
@@ -14,6 +15,7 @@ export interface Project {
   solution: string;
   technologies: string[];
   imageUrl: string;
+  images?: string[];
   videoUrl?: string;
   specifications: { label: string; value: string }[];
 }
