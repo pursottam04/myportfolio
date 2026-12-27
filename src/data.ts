@@ -261,19 +261,18 @@ export const EXPERIENCE: ExperienceItem[] = [
     ]
   },
   {
-    role: "Bachelor of Engineering Student (Mechatronics)",
+    role: "Bachelor of Engineering (Mechatronics)",
     company: "Satakunta University of Applied Sciences (SAMK)",
     location: "Pori, Finland",
-    period: "August 2023 – Present",
+    period: "August 2023 – December 2026",
     description: [
       "Extensive laboratory work in robot automation, CAD component modeling, electrical wiring, and sensor integration.",
       "Led and contributed to multi-disciplinary engineering projects resolving real-world automation challenges.",
       "Acquired comprehensive theoretical foundations in engineering mathematics, electrical circuits, and material physics."
     ],
     highlights: [
-      "3rd Year Mechatronics Engineering (Ongoing)",
       "Hands-on expertise in fully equipped SAMK robotics laboratory",
-      "Expected Graduation: December 2026"
+      "Graduated: December 2026"
     ]
   }
 ];

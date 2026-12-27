@@ -9,7 +9,7 @@ import { motion } from "motion/react";
 
 export default function About() {
   const statistics = [
-    { label: "DEGREE STATE", value: "3RD YEAR" },
+    { label: "DEGREE STATE", value: "GRADUATED" },
     { label: "ACADEMIC INST.", value: "SAMK FI" },
     { label: "GRADUATION", value: "DEC 2026" },
     { label: "LANGUAGES", value: "ENGLISH + FINNISH" }
@@ -74,8 +74,8 @@ export default function About() {
             {/* Structured bio and current status at SAMK */}
             <div className="text-dark-slate font-sans leading-relaxed text-sm sm:text-base space-y-6">
               <p>
-                I am <strong className="text-jet-black font-semibold">Pursottam Kumar Shah</strong>, a final-year 
-                Bachelor of Engineering student in <strong className="text-jet-black font-semibold">Mechatronics Engineering</strong> at 
+                I am <strong className="text-jet-black font-semibold">Pursottam Kumar Shah</strong>, a Bachelor of 
+                Engineering graduate in <strong className="text-jet-black font-semibold">Mechatronics Engineering</strong> (graduated December 2026) at 
                 the <strong className="text-jet-black font-semibold">Satakunta University of Applied Sciences (SAMK)</strong> in Pori, Finland.
                 I approach engineering challenges with a structural and precision-oriented mindset, focused on developing reliable, highly integrated systems.
               </p>

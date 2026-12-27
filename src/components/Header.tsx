@@ -7,11 +7,7 @@ import React, { useState, useEffect } from "react";
 import { Menu, X, Cpu, FileText } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
-interface HeaderProps {
-  onOpenResume: () => void;
-}
-
-export default function Header({ onOpenResume }: HeaderProps) {
+export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -73,13 +69,15 @@ export default function Header({ onOpenResume }: HeaderProps) {
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-safety-orange transition-all duration-300 group-hover:w-full"></span>
               </a>
             ))}
-            <button
-              onClick={onOpenResume}
+            <a
+              href="/cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-2 px-4 py-2 bg-safety-orange text-white text-xs font-bold font-display tracking-wider hover:bg-opacity-95 transition-all duration-300"
             >
               <FileText className="w-3.5 h-3.5" />
               VIEW RESUME
-            </button>
+            </a>
           </nav>
 
           {/* Mobile Menu Toggle */}
@@ -120,16 +118,16 @@ export default function Header({ onOpenResume }: HeaderProps) {
               ))}
             </div>
             <div className="flex flex-col gap-4 mt-4">
-              <button
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  onOpenResume();
-                }}
+              <a
+                href="/cv.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMobileMenuOpen(false)}
                 className="w-full py-4 bg-safety-orange text-white font-display font-bold tracking-widest text-center flex items-center justify-center gap-2 hover:bg-opacity-95"
               >
                 <FileText className="w-5 h-5" />
                 VIEW FULL CV
-              </button>
+              </a>
               <div className="text-white/40 font-mono text-xs text-center mt-8">
                 PKS MECHATRONICS PORTFOLIO
               </div>

@@ -7,11 +7,7 @@ import React from "react";
 import { Mail, Phone, MapPin, Linkedin, Github, FileText, ArrowUpRight, HelpCircle } from "lucide-react";
 import { REFERENCES } from "../data";
 
-interface FooterProps {
-  onOpenResume: () => void;
-}
-
-export default function Footer({ onOpenResume }: FooterProps) {
+export default function Footer() {
   return (
     <footer id="contact" className="bg-deep-charcoal border-t border-white/10 pt-20 pb-12 relative text-white">
       <div className="absolute top-4 left-4 font-mono text-[9px] text-white/20 tracking-widest hidden md:block">
@@ -117,13 +113,15 @@ export default function Footer({ onOpenResume }: FooterProps) {
               <span className="font-mono text-[10px] text-white/40 tracking-wider uppercase">
                 ACADEMICS DEPT ACCREDITED
               </span>
-              <button
-                onClick={onOpenResume}
+              <a
+                href="/cv.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-2 px-6 py-2.5 bg-safety-orange text-white font-display font-bold text-xs tracking-widest hover:bg-opacity-95 transition-all duration-300"
               >
                 <FileText className="w-4 h-4" />
                 PRINT FULL REFS SHEET
-              </button>
+              </a>
             </div>
           </div>
 
@@ -161,12 +159,14 @@ export default function Footer({ onOpenResume }: FooterProps) {
             >
               <Github className="w-4 h-4" />
             </a>
-            <button
-              onClick={onOpenResume}
+            <a
+              href="/cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="p-2 bg-white/5 border border-white/10 hover:border-safety-orange hover:text-safety-orange transition-all duration-300 text-white font-mono text-[10px] px-3 font-semibold uppercase tracking-wider"
             >
               CV DOCUMENT
-            </button>
+            </a>
           </div>
 
         </div>

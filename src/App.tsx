@@ -16,7 +16,6 @@ import Skills from "./components/Skills";
 import ProjectCard from "./components/ProjectCard";
 import ProjectModal from "./components/ProjectModal";
 import Experience from "./components/Experience";
-import ResumeModal from "./components/ResumeModal";
 import Footer from "./components/Footer";
 import { PROJECTS } from "./data";
 import { Project } from "./types";
@@ -25,7 +24,6 @@ import { motion, AnimatePresence } from "motion/react";
 
 export default function App() {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
 
   const categories = ["ALL", "AUTOMATION", "CAD DESIGN", "ROBOTICS", "EMBEDDED SYSTEMS"];
@@ -41,10 +39,10 @@ export default function App() {
       <div className="fixed top-0 bottom-0 right-6 w-[1px] bg-industrial-silver/10 pointer-events-none z-30 hidden lg:block" />
 
       {/* Header */}
-      <Header onOpenResume={() => setIsResumeOpen(true)} />
+      <Header />
 
       {/* Hero Landing */}
-      <Hero onOpenResume={() => setIsResumeOpen(true)} />
+      <Hero />
 
       {/* About Section */}
       <About />
@@ -136,17 +134,12 @@ export default function App() {
       <Experience />
 
       {/* Footer Contact & References Section */}
-      <Footer onOpenResume={() => setIsResumeOpen(true)} />
+      <Footer />
 
       {/* Systems Modals */}
       <ProjectModal
         project={activeProject}
         onClose={() => setActiveProject(null)}
-      />
-
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
       />
     </div>
   );

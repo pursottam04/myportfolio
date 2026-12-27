@@ -7,11 +7,7 @@ import React from "react";
 import { ArrowDown, ChevronDown, CheckCircle, FileText } from "lucide-react";
 import { motion } from "motion/react";
 
-interface HeroProps {
-  onOpenResume: () => void;
-}
-
-export default function Hero({ onOpenResume }: HeroProps) {
+export default function Hero() {
   return (
     <section className="relative h-screen w-full overflow-hidden flex items-center bg-jet-black select-none">
       {/* Background Image with Dark & Industrial Blue Overlay */}
@@ -101,13 +97,15 @@ export default function Hero({ onOpenResume }: HeroProps) {
             transition={{ duration: 0.8, delay: 0.9 }}
             className="flex flex-wrap items-center gap-4 mt-8"
           >
-            <button
-              onClick={onOpenResume}
+            <a
+              href="/cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-3 px-8 py-4 bg-safety-orange text-white font-display font-bold text-sm tracking-widest hover:bg-opacity-90 active:scale-95 transition-all duration-300 shadow-md"
             >
               <FileText className="w-4 h-4" />
               DOWNLOAD CV
-            </button>
+            </a>
             <a
               href="#about"
               className="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-display font-bold text-sm tracking-widest border border-white/20 hover:border-white/40 active:scale-95 transition-all duration-300"
@@ -128,7 +126,7 @@ export default function Hero({ onOpenResume }: HeroProps) {
           <div className="hidden sm:flex items-center gap-4 font-mono text-[10px] text-white/30 tracking-widest">
             <span>LOC: PORI, FINLAND</span>
             <span>|</span>
-            <span>SYS: 3RD YEAR SAMK</span>
+            <span>SYS: GRADUATED (B.ENG)</span>
             <span>|</span>
             <span>LAT: 61.4851° N, LON: 21.7974° E</span>
           </div>

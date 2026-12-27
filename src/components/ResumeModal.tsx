@@ -89,11 +89,11 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 PURSOTTAM KUMAR SHAH
               </h1>
               <span className="font-mono text-xs text-safety-orange font-bold tracking-widest uppercase">
-                MECHATRONICS ENGINEERING STUDENT (3RD YEAR)
+                MECHATRONICS ENGINEERING GRADUATE (B.ENG)
               </span>
               <p className="text-xs text-dark-slate mt-2 max-w-lg font-light leading-relaxed">
-                Motivated engineering student with practical laboratory experience in mechanical modeling,
-                electronic circuitry, and robot automation. Active seeking entry roles or summer positions.
+                Motivated engineering graduate with practical laboratory experience in mechanical modeling,
+                electronic circuitry, and robot automation. Actively seeking entry-level engineering roles.
               </p>
             </div>
 
@@ -123,7 +123,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               PROFESSIONAL SUMMARY
             </h2>
             <p className="text-xs sm:text-sm text-dark-slate font-light leading-relaxed">
-              Motivated Mechatronics Engineering student with hands-on experience in mechanical systems, electrical engineering fundamentals, 
+              Motivated Mechatronics Engineering graduate with hands-on experience in mechanical systems, electrical engineering fundamentals, 
               robotics, and machine vision. Demonstrated expertise in designing and simulating complex mechanical components, 
               developing custom pneumatic grippers, and building automated conveyor packaging systems in laboratory environments. 
               Extremely reliable, punctuate, and deeply integrated into Finnish workplace practices.
@@ -143,14 +143,14 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   <div className="absolute top-0.5 left-[-4.5px] w-2.5 h-2.5 bg-safety-orange rounded-full" />
                   <div className="flex justify-between items-start mb-1 text-xs sm:text-sm">
                     <h3 className="font-sans font-bold text-jet-black">
-                      Bachelor of Engineering – Mechatronics Engineering (3rd Year)
+                      Bachelor of Engineering – Mechatronics Engineering
                     </h3>
                     <span className="font-mono text-[11px] text-dark-slate font-semibold bg-industrial-silver/20 px-2 py-0.5 ml-2">
-                      ONGOING
+                      GRADUATED
                     </span>
                   </div>
                   <p className="text-xs text-dark-slate font-medium">Satakunta University of Applied Sciences (SAMK), Finland</p>
-                  <p className="text-xs text-dark-slate/75 font-mono mt-1">Expected Graduation: December 2026 // Ongoing Studies</p>
+                  <p className="text-xs text-dark-slate/75 font-mono mt-1">Graduated: December 2026</p>
                 </div>
               </div>
 
